@@ -1,0 +1,9 @@
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center"
+    android:layoutDirection="ltr">
+    <ImageView android:id="@+id/free_size" android:layout_width="wrap_content"
+        android:layout_height="wrap_content" android:importantForAccessibility="no" />
+    <ImageView android:id="@+id/free_image" android:layout_width="match_parent" android:layout_height="match_parent"
+        android:scaleType="fitXY" android:importantForAccessibility="no" />
+    <FrameLayout android:id="@+id/free_targets" android:layout_width="match_parent" android:layout_height="match_parent" />
+</FrameLayout>

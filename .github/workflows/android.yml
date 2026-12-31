@@ -1,0 +1,97 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install Android SDK packages
+        shell: pwsh
+        run: |
+          & "$env:ANDROID_HOME\cmdline-tools\latest\bin\sdkmanager.bat" "platforms;android-35" "build-tools;36.0.0"
+      - name: Build, test and verify APK
+        shell: pwsh
+        run: ./build-apk.ps1 -Test
+      - name: Upload preview and SHA-256
+        uses: actions/upload-artifact@v7
+        with:
+          name: C6K-Controller-preview
+          path: |
+            build/preview/C6K-Controller.apk
+            build/preview/SHA256SUMS
+          if-no-files-found: error
+
+  release:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: windows-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - name: Check whether the signed release was already published locally
+        id: published
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tags = gh release list --repo "$env:GITHUB_REPOSITORY" --limit 100 --json tagName --jq '.[].tagName'
+          if ($LASTEXITCODE -ne 0) { throw 'Could not check GitHub releases.' }
+          if ($tags -contains $env:GITHUB_REF_NAME) { 'exists=true' >> $env:GITHUB_OUTPUT }
+      - uses: actions/checkout@v6
+        if: steps.published.outputs.exists != 'true'
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        if: steps.published.outputs.exists != 'true'
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install Android SDK packages
+        if: steps.published.outputs.exists != 'true'
+        shell: pwsh
+        run: |
+          & "$env:ANDROID_HOME\cmdline-tools\latest\bin\sdkmanager.bat" "platforms;android-35" "build-tools;36.0.0"
+      - name: Sign and verify release
+        if: steps.published.outputs.exists != 'true'
+        shell: pwsh
+        env:
+          C6K_KEYSTORE_BASE64: ${{ secrets.C6K_KEYSTORE_BASE64 }}
+          C6K_KEY_ALIAS: ${{ secrets.C6K_KEY_ALIAS }}
+          C6K_STORE_PASSWORD: ${{ secrets.C6K_STORE_PASSWORD }}
+          C6K_KEY_PASSWORD: ${{ secrets.C6K_KEY_PASSWORD }}
+        run: |
+          if (!$env:C6K_KEYSTORE_BASE64) { throw 'Configure the signing secrets in docs/BUILD.md before tagging.' }
+          $env:C6K_KEYSTORE = Join-Path $env:RUNNER_TEMP 'c6k-signing.jks'
+          try {
+            [IO.File]::WriteAllBytes($env:C6K_KEYSTORE, [Convert]::FromBase64String($env:C6K_KEYSTORE_BASE64))
+            ./build-apk.ps1 -Release
+          } finally {
+            Remove-Item -LiteralPath $env:C6K_KEYSTORE -Force -ErrorAction SilentlyContinue
+          }
+      - name: Publish APK and checksum
+        if: steps.published.outputs.exists != 'true'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $apk = "build/release/C6K-Controller-$($env:GITHUB_REF_NAME.Substring(1)).apk"
+          gh release create "$env:GITHUB_REF_NAME" "$apk" build/release/SHA256SUMS --verify-tag --title "C6K Controller $env:GITHUB_REF_NAME" --notes-file build/release/release-notes.md --latest

@@ -1,0 +1,31 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center" android:layoutDirection="ltr">
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+        <ImageView android:id="@+id/shortcut_left_top" android:layout_width="match_parent" android:layout_height="44dp" android:layout_weight="1" android:scaleType="centerInside" android:foreground="@drawable/shortcut_press" />
+        <ImageView android:id="@+id/shortcut_left_middle" android:layout_width="match_parent" android:layout_height="44dp" android:layout_weight="1" android:scaleType="centerInside" android:foreground="@drawable/shortcut_press" />
+        <ImageView android:id="@+id/shortcut_left_bottom" android:layout_width="match_parent" android:layout_height="44dp" android:layout_weight="1" android:scaleType="centerInside" android:foreground="@drawable/shortcut_press" />
+    </LinearLayout>
+    <FrameLayout android:id="@+id/shortcut_dpad" android:layout_width="wrap_content" android:layout_height="wrap_content">
+      <ImageView android:id="@+id/shortcut_pad_size" android:layout_width="wrap_content"
+          android:layout_height="wrap_content" android:importantForAccessibility="no" />
+      <ImageView android:id="@+id/shortcut_ring" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:importantForAccessibility="no" />
+      <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal" android:gravity="center">
+          <ImageView android:id="@+id/shortcut_up" android:layout_width="44dp" android:layout_height="match_parent" android:foreground="@drawable/shortcut_press" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal">
+          <ImageView android:id="@+id/shortcut_left" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:scaleType="center" android:foreground="@drawable/shortcut_press" />
+          <ImageView android:id="@+id/shortcut_ok" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:scaleType="center" android:foreground="@drawable/shortcut_press" />
+          <ImageView android:id="@+id/shortcut_right" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:scaleType="center" android:foreground="@drawable/shortcut_press" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal" android:gravity="center">
+          <ImageView android:id="@+id/shortcut_down" android:layout_width="44dp" android:layout_height="match_parent" android:foreground="@drawable/shortcut_press" />
+        </LinearLayout>
+      </LinearLayout>
+    </FrameLayout>
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+        <ImageView android:id="@+id/shortcut_right_top" android:layout_width="match_parent" android:layout_height="44dp" android:layout_weight="1" android:scaleType="centerInside" android:foreground="@drawable/shortcut_press" />
+        <ImageView android:id="@+id/shortcut_right_middle" android:layout_width="match_parent" android:layout_height="44dp" android:layout_weight="1" android:scaleType="centerInside" android:foreground="@drawable/shortcut_press" />
+        <ImageView android:id="@+id/shortcut_right_bottom" android:layout_width="match_parent" android:layout_height="44dp" android:layout_weight="1" android:scaleType="centerInside" android:foreground="@drawable/shortcut_press" />
+    </LinearLayout>
+</LinearLayout>

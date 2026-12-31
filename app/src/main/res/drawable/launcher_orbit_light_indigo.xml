@@ -1,0 +1,29 @@
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+    <background android:drawable="@android:color/white"/>
+    <foreground>
+        <aapt:attr name="android:drawable">
+            <vector xmlns:android="http://schemas.android.com/apk/res/android"
+                android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+                <path android:fillColor="#141523" android:pathData="M54,41a13,13 0,1 0,0 26a13,13 0,1 0,0 -26Z"/>
+                <path android:fillColor="#FFFFFF" android:pathData="M54,49a5,5 0,1 0,0 10a5,5 0,1 0,0 -10Z"/>
+                <group android:pivotX="54" android:pivotY="54" android:rotation="0">
+                    <path android:strokeColor="#4844BA" android:strokeWidth="9.5"
+                        android:strokeLineCap="round" android:pathData="M42,33.2A24,24 0,0 1,66 33.2"/>
+                </group>
+                <group android:pivotX="54" android:pivotY="54" android:rotation="90">
+                    <path android:strokeColor="#141523" android:strokeWidth="9.5"
+                        android:strokeLineCap="round" android:pathData="M42,33.2A24,24 0,0 1,66 33.2"/>
+                </group>
+                <group android:pivotX="54" android:pivotY="54" android:rotation="180">
+                    <path android:strokeColor="#141523" android:strokeWidth="9.5"
+                        android:strokeLineCap="round" android:pathData="M42,33.2A24,24 0,0 1,66 33.2"/>
+                </group>
+                <group android:pivotX="54" android:pivotY="54" android:rotation="270">
+                    <path android:strokeColor="#141523" android:strokeWidth="9.5"
+                        android:strokeLineCap="round" android:pathData="M42,33.2A24,24 0,0 1,66 33.2"/>
+                </group>
+            </vector>
+        </aapt:attr>
+    </foreground>
+</adaptive-icon>
